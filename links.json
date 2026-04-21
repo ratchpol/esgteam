@@ -1,0 +1,102 @@
+{
+  "profile": {
+    "avatar": "🏢",
+    "name": "Enterprise Solution Team",
+    "description": "Favorite Links"
+  },
+  "footer": "© 2026 · Enterprise Solution Team",
+  "sections": [
+    {
+      "label": "🤖 AI Tools",
+      "links": [
+        {
+          "title": "ChatGPT",
+          "description": "AI assistant by OpenAI",
+          "url": "https://chatgpt.com/",
+          "icon": "✨",
+          "color": "rgba(99, 102, 241, 0.25)"
+        },
+        {
+          "title": "Gemini",
+          "description": "AI assistant by Google",
+          "url": "https://gemini.google.com/",
+          "icon": "✨",
+          "color": "rgba(99, 102, 241, 0.25)"
+        },
+        {
+          "title": "Claude",
+          "description": "AI assistant by Claude",
+          "url": "https://claude.ai/",
+          "icon": "✨",
+          "color": "rgba(99, 102, 241, 0.25)"
+        },
+        {
+          "title": "365 Copilot",
+          "description": "AI assistant by Microsoft",
+          "url": "https://m365.cloud.microsoft",
+          "icon": "✨",
+          "color": "rgba(99, 102, 241, 0.25)"
+        }
+      ]
+    },
+    {
+      "label": "📊 Google Workspace",
+      "links": [
+        {
+          "title": "Google Sheets",
+          "description": "ตารางข้อมูลและสเปรดชีต",
+          "url": "https://docs.google.com/spreadsheets/",
+          "icon": "📗",
+          "color": "rgba(52, 168, 83, 0.25)"
+        },
+        {
+          "title": "Google Docs",
+          "description": "เอกสารและรายงาน",
+          "url": "https://docs.google.com/document/",
+          "icon": "📘",
+          "color": "rgba(66, 133, 244, 0.25)"
+        },
+        {
+          "title": "Google Drive",
+          "description": "ไฟล์และโฟลเดอร์",
+          "url": "https://drive.google.com/",
+          "icon": "📁",
+          "color": "rgba(251, 188, 5, 0.25)"
+        }
+      ]
+    },
+    {
+      "label": "🌐 เว็บอื่นๆ",
+      "links": [
+        {
+          "title": "GitHub",
+          "description": "โค้ดและ repository",
+          "url": "https://github.com/",
+          "icon": "🐙",
+          "color": "rgba(255, 255, 255, 0.15)"
+        },
+        {
+          "title": "YouTube",
+          "description": "วิดีโอและบทเรียน",
+          "url": "https://www.youtube.com/",
+          "icon": "▶️",
+          "color": "rgba(255, 0, 0, 0.25)"
+        },
+        {
+          "title": "Notion",
+          "description": "โน้ตและ workspace",
+          "url": "https://www.notion.so/",
+          "icon": "📝",
+          "color": "rgba(255, 255, 255, 0.1)"
+        },
+        {
+          "title": "เว็บของฉัน",
+          "description": "ใส่ URL ของคุณที่นี่",
+          "url": "#",
+          "icon": "⭐",
+          "color": "rgba(233, 69, 96, 0.25)"
+        }
+      ]
+    }
+  ]
+}
