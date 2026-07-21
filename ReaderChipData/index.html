@@ -243,9 +243,9 @@
 
         <div class="section">
             <label for="base64Input">Base64 Input:</label>
-            <textarea id="base64Input" placeholder="วาง Base64 ที่นี่..."></textarea>
+            <textarea id="base64Input" placeholder="Paste Base64 Here..."></textarea>
             <div class="btn-row">
-                <button class="btn-primary" onclick="convertAndParse()">&#9654; Converter</button>
+                <button class="btn-primary" onclick="convertAndParse()">&#9654; Converter &amp; วิเคราะห์</button>
                 <button class="btn-secondary" onclick="clearAll()">&#128465; Clear</button>
             </div>
         </div>
@@ -516,6 +516,23 @@
                     case '9F35':
                         var termTypes = { '21': 'POS - Attended Online Only', '22': 'POS - Attended Offline with Online', '23': 'POS - Attended Offline Only', '24': 'POS - Unattended Online Only', '25': 'POS - Unattended Offline with Online', '34': 'CAT - Online Only' };
                         return termTypes[hexValue] || 'Type ' + hexValue;
+
+                    case '57':
+                        // Track 2 Equivalent Data: PAN + D + YYMM + Service Code + Discretionary + F
+                        var t2Val = hexValue.toUpperCase().replace(/F+$/, '');
+                        var dIdx = t2Val.indexOf('D');
+                        if (dIdx > 0) {
+                            var t2Pan = t2Val.substring(0, dIdx);
+                            var t2Exp = t2Val.substring(dIdx + 1, dIdx + 5);
+                            var t2Svc = t2Val.substring(dIdx + 5, dIdx + 8);
+                            var t2Disc = t2Val.substring(dIdx + 8);
+                            return 'PAN: ' + t2Pan + ' | Exp: ' + t2Exp.substr(2, 2) + '/20' + t2Exp.substr(0, 2) + ' | SvcCode: ' + t2Svc + (t2Disc ? ' | Disc: ' + t2Disc : '');
+                        }
+                        return hexValue;
+
+                    case '5A':
+                        // PAN - remove trailing F padding
+                        return hexValue.toUpperCase().replace(/F+$/, '').replace(/(.{4})/g, '$1 ').trim();
 
                     case '9F39':
                         var posModes = { '02': 'Magnetic Stripe', '05': 'Chip (ICC)', '07': 'Contactless (EMV)', '80': 'Magnetic Stripe Fallback', '91': 'Contactless (MSD)' };
