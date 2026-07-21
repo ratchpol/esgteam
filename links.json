@@ -40,28 +40,28 @@
       ]
     },
     {
-      "label": "📊 Google Workspace",
+      "label": "🧩 WEB TOOLS",
       "links": [
         {
-          "title": "Google Sheets",
-          "description": "ตารางข้อมูลและสเปรดชีต",
-          "url": "https://docs.google.com/spreadsheets/",
-          "icon": "📗",
+          "title": "Base64 → EMV TLV Parser",
+          "description": "Base64 convert to EMV TLV",
+          "url": "https://ratchpol.github.io/esgteam/ReaderChipData/",
+          "icon": "💳",
           "color": "rgba(52, 168, 83, 0.25)"
         },
         {
-          "title": "Google Docs",
-          "description": "เอกสารและรายงาน",
-          "url": "https://docs.google.com/document/",
-          "icon": "📘",
-          "color": "rgba(66, 133, 244, 0.25)"
+          "title": "UI EMAIL",
+          "description": "Tool for create UI for send email",
+          "url": "https://ratchpol.github.io/esgteam/UiMail/",
+          "icon": "📩",
+          "color": "rgba(52, 168, 83, 0.25)"
         },
         {
-          "title": "Google Drive",
-          "description": "ไฟล์และโฟลเดอร์",
-          "url": "https://drive.google.com/",
-          "icon": "📁",
-          "color": "rgba(251, 188, 5, 0.25)"
+          "title": "Pass Encryption",
+          "description": "Password Encryption for send API",
+          "url": "https://ratchpol.github.io/esgteam/PassEncryption/",
+          "icon": "🔐",
+          "color": "rgba(52, 168, 83, 0.25)"
         }
       ]
     },
