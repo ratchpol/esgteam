@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 to Hex & EMV TLV Parser</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #00d4ff;
+            font-size: 1.6rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #0f3460;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #0f3460;
+            background: #0d1b2a;
+            color: #eee;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            word-break: break-all;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: #00d4ff;
+            color: #1a1a2e;
+        }
+
+        .btn-primary:hover {
+            background: #00b8e6;
+        }
+
+        .btn-secondary {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #d63851;
+        }
+
+        .btn-copy {
+            background: #533483;
+            color: #fff;
+        }
+
+        .btn-copy:hover {
+            background: #6a42a0;
+        }
+
+        .hex-output {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #0f3460;
+            background: #0d1b2a;
+            color: #4ade80;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            margin-top: 10px;
+            resize: vertical;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+
+        thead {
+            background: #0f3460;
+        }
+
+        th {
+            padding: 10px 12px;
+            text-align: left;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #1a2744;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #1a2744;
+        }
+
+        .tag-col {
+            color: #fbbf24;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+        }
+
+        .len-col {
+            color: #a78bfa;
+            font-family: 'Courier New', monospace;
+        }
+
+        .val-col {
+            color: #4ade80;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            max-width: 300px;
+        }
+
+        .name-col {
+            color: #f0f0f0;
+        }
+
+        .decoded-col {
+            color: #fb923c;
+            word-break: break-all;
+        }
+
+        .error {
+            color: #e94560;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.75rem;
+            }
+            th, td {
+                padding: 6px 8px;
+            }
+            .val-col {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>&#128274; Base64 &#8594; Hex &#8594; EMV TLV Parser</h1>
+
+        <div class="section">
+            <label for="base64Input">Base64 Input:</label>
+            <textarea id="base64Input" placeholder="วาง Base64 ที่นี่...">TwegAAAAAxAQUAxWSVNBIFBSRVBBSURfJAMnCTBfKAIEWF8qAgRYXy0CZW5fNAEAggIgAIQHoAAAAAMQEJUFAAAAAACaAyYHFpsCAACcAQCfAgYAAAAAAQCfAwYAAAAAAACfBgegAAAAAxAQnwcCwICfCQIAjJ8QBwYBEgOgAACfFQIAAZ8WDzEyMzQ1Njc4OTAxMjM0NZ8aAgRYnx4IMFczMDAwNjefIQMJKFafJgiC+QcAq7BdG58nAYCfMwPg+MifNAM/AACfNQEinzYCBlafNwTrIliPnzkBB59BBAAAAACfbAIoAJ9uBCBwAAA=</textarea>
+            <div class="btn-row">
+                <button class="btn-primary" onclick="convertAndParse()">&#9654; แปลง &amp; วิเคราะห์</button>
+                <button class="btn-secondary" onclick="clearAll()">&#128465; ล้างข้อมูล</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>Hex Output:</label>
+            <textarea class="hex-output" id="hexOutput" readonly></textarea>
+            <div class="btn-row">
+                <button class="btn-copy" onclick="copyHex()">&#128203; คัดลอก Hex</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>EMV TLV Parser Result:</label>
+            <div id="error"></div>
+            <div id="tlvResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const EMV_TAGS = {
+            '4F': 'Application Identifier (AID)',
+            '50': 'Application Label',
+            '57': 'Track 2 Equivalent Data',
+            '5A': 'Application Primary Account Number (PAN)',
+            '5F24': 'Application Expiration Date',
+            '5F25': 'Application Effective Date',
+            '5F28': 'Issuer Country Code',
+            '5F2A': 'Transaction Currency Code',
+            '5F2D': 'Language Preference',
+            '5F34': 'PAN Sequence Number',
+            '5F36': 'Transaction Currency Exponent',
+            '6F': 'File Control Information (FCI) Template',
+            '70': 'EMV Proprietary Template',
+            '71': 'Issuer Script Template 1',
+            '72': 'Issuer Script Template 2',
+            '73': 'Directory Discretionary Template',
+            '77': 'Response Message Template Format 2',
+            '80': 'Response Message Template Format 1',
+            '82': 'Application Interchange Profile',
+            '84': 'Dedicated File (DF) Name',
+            '87': 'Application Priority Indicator',
+            '88': 'Short File Identifier',
+            '8A': 'Authorization Response Code',
+            '8C': 'Card Risk Management Data Object List 1 (CDOL1)',
+            '8D': 'Card Risk Management Data Object List 2 (CDOL2)',
+            '8E': 'Cardholder Verification Method (CVM) List',
+            '8F': 'Certification Authority Public Key Index',
+            '90': 'Issuer Public Key Certificate',
+            '91': 'Issuer Authentication Data',
+            '92': 'Issuer Public Key Remainder',
+            '93': 'Signed Static Application Data',
+            '94': 'Application File Locator (AFL)',
+            '95': 'Terminal Verification Results',
+            '97': 'Transaction Certificate Data Object List (TDOL)',
+            '98': 'Transaction Certificate (TC) Hash Value',
+            '99': 'Transaction Personal Identification Number (PIN) Data',
+            '9A': 'Transaction Date',
+            '9B': 'Transaction Status Information',
+            '9C': 'Transaction Type',
+            '9F01': 'Acquirer Identifier',
+            '9F02': 'Amount, Authorised (Numeric)',
+            '9F03': 'Amount, Other (Numeric)',
+            '9F04': 'Amount, Other (Binary)',
+            '9F05': 'Application Discretionary Data',
+            '9F06': 'Application Identifier (AID) - Terminal',
+            '9F07': 'Application Usage Control',
+            '9F08': 'Application Version Number',
+            '9F09': 'Application Version Number (Terminal)',
+            '9F0B': 'Cardholder Name - Extended',
+            '9F0D': 'Issuer Action Code - Default',
+            '9F0E': 'Issuer Action Code - Denial',
+            '9F0F': 'Issuer Action Code - Online',
+            '9F10': 'Issuer Application Data',
+            '9F11': 'Issuer Code Table Index',
+            '9F12': 'Application Preferred Name',
+            '9F13': 'Last Online Application Transaction Counter (ATC)',
+            '9F14': 'Lower Consecutive Offline Limit',
+            '9F15': 'Merchant Category Code',
+            '9F16': 'Merchant Identifier',
+            '9F17': 'Personal Identification Number (PIN) Try Counter',
+            '9F1A': 'Terminal Country Code',
+            '9F1B': 'Terminal Floor Limit',
+            '9F1C': 'Terminal Identification',
+            '9F1D': 'Terminal Risk Management Data',
+            '9F1E': 'Interface Device (IFD) Serial Number',
+            '9F1F': 'Track 1 Discretionary Data',
+            '9F20': 'Track 2 Discretionary Data',
+            '9F21': 'Transaction Time',
+            '9F22': 'Certification Authority Public Key Index (Terminal)',
+            '9F23': 'Upper Consecutive Offline Limit',
+            '9F26': 'Application Cryptogram',
+            '9F27': 'Cryptogram Information Data',
+            '9F33': 'Terminal Capabilities',
+            '9F34': 'Cardholder Verification Method (CVM) Results',
+            '9F35': 'Terminal Type',
+            '9F36': 'Application Transaction Counter (ATC)',
+            '9F37': 'Unpredictable Number',
+            '9F38': 'Processing Options Data Object List (PDOL)',
+            '9F39': 'Point-of-Service (POS) Entry Mode',
+            '9F3A': 'Amount, Reference Currency',
+            '9F3B': 'Application Reference Currency',
+            '9F3C': 'Transaction Reference Currency Code',
+            '9F3D': 'Transaction Reference Currency Exponent',
+            '9F40': 'Additional Terminal Capabilities',
+            '9F41': 'Transaction Sequence Counter',
+            '9F42': 'Application Currency Code',
+            '9F43': 'Application Reference Currency Exponent',
+            '9F44': 'Application Currency Exponent',
+            '9F45': 'Data Authentication Code',
+            '9F46': 'ICC Public Key Certificate',
+            '9F47': 'ICC Public Key Exponent',
+            '9F48': 'ICC Public Key Remainder',
+            '9F49': 'Dynamic Data Authentication Data Object List (DDOL)',
+            '9F4A': 'Static Data Authentication Tag List',
+            '9F4B': 'Signed Dynamic Application Data',
+            '9F4C': 'ICC Dynamic Number',
+            '9F4D': 'Log Entry',
+            '9F4E': 'Merchant Name and Location',
+            '9F53': 'Transaction Category Code',
+            '9F5B': 'Issuer Script Results',
+            '9F6C': 'Mag Stripe Application Version Number (Card)',
+            '9F6E': 'Third Party Data / Form Factor Indicator',
+            'DF8101': 'Card Data Input Capability',
+            'DF8102': 'CVM Required',
+            'DF8104': 'Default UDOL'
+        };
+
+        function base64ToHex(base64) {
+            base64 = base64.replace(/\s/g, '');
+            var binaryStr = atob(base64);
+            var hex = '';
+            for (var i = 0; i < binaryStr.length; i++) {
+                hex += binaryStr.charCodeAt(i).toString(16).padStart(2, '0');
+            }
+            return hex;
+        }
+
+        function parseTLV(hex) {
+            var tags = [];
+            var pos = 0;
+            hex = hex.toLowerCase();
+
+            while (pos < hex.length) {
+                if (pos + 2 > hex.length) break;
+
+                var tag = hex.substr(pos, 2);
+                pos += 2;
+
+                var firstByte = parseInt(tag, 16);
+                if ((firstByte & 0x1F) === 0x1F) {
+                    while (pos + 2 <= hex.length) {
+                        tag += hex.substr(pos, 2);
+                        var nextByte = parseInt(hex.substr(pos, 2), 16);
+                        pos += 2;
+                        if ((nextByte & 0x80) === 0) break;
+                    }
+                }
+
+                if (pos + 2 > hex.length) break;
+
+                var lenByte = parseInt(hex.substr(pos, 2), 16);
+                pos += 2;
+                var length = 0;
+
+                if (lenByte <= 0x7F) {
+                    length = lenByte;
+                } else {
+                    var numLenBytes = lenByte & 0x7F;
+                    if (pos + numLenBytes * 2 > hex.length) break;
+                    for (var i = 0; i < numLenBytes; i++) {
+                        length = (length << 8) | parseInt(hex.substr(pos, 2), 16);
+                        pos += 2;
+                    }
+                }
+
+                if (pos + length * 2 > hex.length) break;
+
+                var value = hex.substr(pos, length * 2);
+                pos += length * 2;
+
+                var tagUpper = tag.toUpperCase();
+                var name = EMV_TAGS[tagUpper] || 'Unknown';
+                var decoded = decodeValue(tagUpper, value);
+
+                tags.push({
+                    tag: tagUpper,
+                    length: length,
+                    value: value.toUpperCase(),
+                    name: name,
+                    decoded: decoded
+                });
+            }
+
+            return tags;
+        }
+
+        function decodeValue(tag, hexValue) {
+            try {
+                switch (tag) {
+                    case '50':
+                    case '5F2D':
+                    case '9F12':
+                    case '9F16':
+                    case '9F1C':
+                    case '9F1E':
+                    case '9F4E':
+                        return hexToAscii(hexValue);
+
+                    case '9F21':
+                        if (hexValue.length === 6) {
+                            return hexValue.substr(0, 2) + ':' + hexValue.substr(2, 2) + ':' + hexValue.substr(4, 2);
+                        }
+                        return hexValue;
+
+                    case '9A':
+                    case '5F24':
+                    case '5F25':
+                        if (hexValue.length === 6) {
+                            return '20' + hexValue.substr(0, 2) + '/' + hexValue.substr(2, 2) + '/' + hexValue.substr(4, 2);
+                        }
+                        return hexValue;
+
+                    case '5F28':
+                    case '5F2A':
+                    case '9F1A':
+                        return 'Code: ' + parseInt(hexValue, 16).toString().padStart(4, '0');
+
+                    case '9F02':
+                    case '9F03':
+                        var amt = parseInt(hexValue, 16);
+                        return (amt / 100).toFixed(2);
+
+                    case '9C':
+                        var types = { '00': 'Purchase', '01': 'Cash Advance', '09': 'Purchase with Cashback', '20': 'Refund' };
+                        return types[hexValue] || hexValue;
+
+                    case '9F27':
+                        var cid = parseInt(hexValue, 16);
+                        var cryptoType = (cid >> 6) & 0x03;
+                        var cryptoNames = { 0: 'AAC (Declined)', 1: 'TC (Approved)', 2: 'ARQC (Online)', 3: 'RFU' };
+                        return cryptoNames[cryptoType] || 'RFU';
+
+                    case '9F35':
+                        var termTypes = { '21': 'POS - Attended Online Only', '22': 'POS - Attended Offline with Online', '23': 'POS - Attended Offline Only', '24': 'POS - Unattended Online Only', '25': 'POS - Unattended Offline with Online', '34': 'CAT - Online Only' };
+                        return termTypes[hexValue] || 'Type ' + hexValue;
+
+                    case '9F39':
+                        var posModes = { '02': 'Magnetic Stripe', '05': 'Chip (ICC)', '07': 'Contactless (EMV)', '80': 'Magnetic Stripe Fallback', '91': 'Contactless (MSD)' };
+                        return posModes[hexValue] || 'Mode ' + hexValue;
+
+                    default:
+                        var ascii = hexToAscii(hexValue);
+                        if (ascii && /^[\x20-\x7E]+$/.test(ascii)) {
+                            return ascii;
+                        }
+                        return '';
+                }
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function hexToAscii(hex) {
+            var str = '';
+            for (var i = 0; i < hex.length; i += 2) {
+                var charCode = parseInt(hex.substr(i, 2), 16);
+                if (charCode >= 32 && charCode <= 126) {
+                    str += String.fromCharCode(charCode);
+                } else {
+                    str += '.';
+                }
+            }
+            return str;
+        }
+
+        function convertAndParse() {
+            var base64Input = document.getElementById('base64Input').value.trim();
+            var hexOutput = document.getElementById('hexOutput');
+            var errorDiv = document.getElementById('error');
+            var resultDiv = document.getElementById('tlvResult');
+
+            errorDiv.innerHTML = '';
+            resultDiv.innerHTML = '';
+            hexOutput.value = '';
+
+            if (!base64Input) {
+                errorDiv.innerHTML = '<p class="error">&#9888; กรุณาใส่ข้อมูล Base64</p>';
+                return;
+            }
+
+            try {
+                var hex = base64ToHex(base64Input);
+                hexOutput.value = hex;
+
+                var tlvData = parseTLV(hex);
+
+                if (tlvData.length === 0) {
+                    errorDiv.innerHTML = '<p class="error">&#9888; ไม่พบ TLV data ในข้อมูล Hex</p>';
+                    return;
+                }
+
+                var html = '<table>';
+                html += '<thead><tr><th>#</th><th>Tag</th><th>Tag Name</th><th>Length</th><th>Value (Hex)</th><th>Decoded</th></tr></thead>';
+                html += '<tbody>';
+
+                tlvData.forEach(function(item, idx) {
+                    html += '<tr>' +
+                        '<td>' + (idx + 1) + '</td>' +
+                        '<td class="tag-col">' + item.tag + '</td>' +
+                        '<td class="name-col">' + item.name + '</td>' +
+                        '<td class="len-col">' + item.length + '</td>' +
+                        '<td class="val-col">' + item.value + '</td>' +
+                        '<td class="decoded-col">' + item.decoded + '</td>' +
+                        '</tr>';
+                });
+
+                html += '</tbody></table>';
+                resultDiv.innerHTML = html;
+
+            } catch (e) {
+                errorDiv.innerHTML = '<p class="error">&#9888; Error: ' + e.message + '</p>';
+            }
+        }
+
+        function copyHex() {
+            var hexOutput = document.getElementById('hexOutput');
+            if (hexOutput.value) {
+                navigator.clipboard.writeText(hexOutput.value).then(function() {
+                    var btn = document.querySelector('.btn-copy');
+                    btn.textContent = '\u2705 คัดลอกแล้ว!';
+                    setTimeout(function() { btn.textContent = '\uD83D\uDCCB คัดลอก Hex'; }, 2000);
+                });
+            }
+        }
+
+        function clearAll() {
+            document.getElementById('base64Input').value = '';
+            document.getElementById('hexOutput').value = '';
+            document.getElementById('error').innerHTML = '';
+            document.getElementById('tlvResult').innerHTML = '';
+        }
+
+        window.addEventListener('load', function() {
+            if (document.getElementById('base64Input').value.trim()) {
+                convertAndParse();
+            }
+        });
+    </script>
+</body>
+</html>
