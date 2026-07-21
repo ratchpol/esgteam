@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SHA-256 → Base64 (Auto)</title>
+  <style>
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #0f172a;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 50px 50px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #0f172a;
+      color: #f8fafc;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+    }
+
+    .output {
+      margin-top: 12px;
+      word-break: break-all;
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-family: monospace;
+      font-size: 14px;
+      color: #f8fafc;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Encryption Tools</h1>
+
+    <label for="input">Input (UTF-8)</label>
+    <input id="input" type="text" value="" autocomplete="off" />
+
+    <label for="output">Output (Base64)</label>
+    <div id="output" class="output" aria-live="polite"></div>
+  </div>
+
+  <script>
+    function uint8ToBase64(u8) {
+      let s = Array.from(u8).map(b => String.fromCharCode(b)).join('');
+      return btoa(s);
+    }
+
+    async function sha256Base64(text) {
+      const enc = new TextEncoder();
+      const data = enc.encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return uint8ToBase64(new Uint8Array(hashBuffer));
+    }
+
+    const inputEl = document.getElementById('input');
+    const outEl = document.getElementById('output');
+
+    async function update() {
+      const txt = inputEl.value ?? '';
+      if (!txt) { outEl.textContent = ''; return; }
+      try {
+        outEl.textContent = await sha256Base64(txt);
+      } catch (err) {
+        outEl.textContent = 'Error: ' + (err.message || err);
+      }
+    }
+
+    inputEl.addEventListener('input', update);
+    window.addEventListener('load', update);
+  </script>
+</body>
+</html>
