@@ -183,6 +183,41 @@
             word-break: break-all;
         }
 
+        .card-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-info-item {
+            background: #0d1b2a;
+            border-radius: 8px;
+            padding: 14px 16px;
+            border: 1px solid #0f3460;
+        }
+
+        .card-info-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .card-info-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fbbf24;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        .card-info-value.name {
+            color: #4ade80;
+            letter-spacing: 0;
+        }
+
         .error {
             color: #e94560;
             margin-top: 10px;
@@ -223,6 +258,28 @@
             </div>
         </div>
 
+        <div class="section" id="cardInfoSection" style="display:none;">
+            <label>&#128179; Card Information:</label>
+            <div class="card-info">
+                <div class="card-info-item">
+                    <div class="card-info-label">Card Number (PAN)</div>
+                    <div class="card-info-value" id="cardNumber">-</div>
+                </div>
+                <div class="card-info-item">
+                    <div class="card-info-label">Cardholder Name</div>
+                    <div class="card-info-value name" id="cardName">-</div>
+                </div>
+                <div class="card-info-item">
+                    <div class="card-info-label">Expiration Month</div>
+                    <div class="card-info-value" id="expMonth">-</div>
+                </div>
+                <div class="card-info-item">
+                    <div class="card-info-label">Expiration Year</div>
+                    <div class="card-info-value" id="expYear">-</div>
+                </div>
+            </div>
+        </div>
+
         <div class="section">
             <label>EMV TLV Parser Result:</label>
             <div id="error"></div>
@@ -236,6 +293,7 @@
             '50': 'Application Label',
             '57': 'Track 2 Equivalent Data',
             '5A': 'Application Primary Account Number (PAN)',
+            '5F20': 'Cardholder Name',
             '5F24': 'Application Expiration Date',
             '5F25': 'Application Effective Date',
             '5F28': 'Issuer Country Code',
@@ -412,6 +470,7 @@
             try {
                 switch (tag) {
                     case '50':
+                    case '5F20':
                     case '5F2D':
                     case '9F12':
                     case '9F16':
@@ -517,6 +576,66 @@
                 html += '<thead><tr><th>#</th><th>Tag</th><th>Tag Name</th><th>Length</th><th>Value (Hex)</th><th>Decoded</th></tr></thead>';
                 html += '<tbody>';
 
+                // Extract card info
+                var cardNumber = '-';
+                var cardName = '-';
+                var expMonth = '-';
+                var expYear = '-';
+
+                tlvData.forEach(function(item) {
+                    // Card Number from tag 5A (PAN)
+                    if (item.tag === '5A') {
+                        cardNumber = item.value.replace(/F+$/i, '');
+                        cardNumber = cardNumber.replace(/(.{4})/g, '$1 ').trim();
+                    }
+                    // Card Number from Track 2 (tag 57) if 5A not found
+                    if (item.tag === '57' && cardNumber === '-') {
+                        var track2 = item.value;
+                        var sepIdx = track2.indexOf('D');
+                        if (sepIdx === -1) sepIdx = track2.indexOf('d');
+                        if (sepIdx > 0) {
+                            cardNumber = track2.substring(0, sepIdx);
+                            cardNumber = cardNumber.replace(/(.{4})/g, '$1 ').trim();
+                        }
+                    }
+                    // Expiration from tag 5F24 (YYMMDD)
+                    if (item.tag === '5F24' && item.value.length >= 4) {
+                        expYear = '20' + item.value.substr(0, 2);
+                        expMonth = item.value.substr(2, 2);
+                    }
+                    // Expiration from Track 2 (tag 57) if 5F24 not found
+                    if (item.tag === '57' && expYear === '-') {
+                        var t2 = item.value;
+                        var sIdx = t2.indexOf('D');
+                        if (sIdx === -1) sIdx = t2.indexOf('d');
+                        if (sIdx > 0 && t2.length >= sIdx + 5) {
+                            expYear = '20' + t2.substr(sIdx + 1, 2);
+                            expMonth = t2.substr(sIdx + 3, 2);
+                        }
+                    }
+                    // Cardholder Name from tag 5F20
+                    if (item.tag === '5F20') {
+                        cardName = item.decoded || hexToAscii(item.value.toLowerCase());
+                    }
+                    // Cardholder Name Extended from tag 9F0B
+                    if (item.tag === '9F0B' && cardName === '-') {
+                        cardName = item.decoded || hexToAscii(item.value.toLowerCase());
+                    }
+                });
+
+                // Show card info section
+                var cardInfoSection = document.getElementById('cardInfoSection');
+                document.getElementById('cardNumber').textContent = cardNumber;
+                document.getElementById('cardName').textContent = cardName;
+                document.getElementById('expMonth').textContent = expMonth;
+                document.getElementById('expYear').textContent = expYear;
+                cardInfoSection.style.display = 'block';
+
+                // Build TLV table
+                var html = '<table>';
+                html += '<thead><tr><th>#</th><th>Tag</th><th>Tag Name</th><th>Length</th><th>Value (Hex)</th><th>Decoded</th></tr></thead>';
+                html += '<tbody>';
+
                 tlvData.forEach(function(item, idx) {
                     html += '<tr>' +
                         '<td>' + (idx + 1) + '</td>' +
@@ -552,6 +671,11 @@
             document.getElementById('hexOutput').value = '';
             document.getElementById('error').innerHTML = '';
             document.getElementById('tlvResult').innerHTML = '';
+            document.getElementById('cardInfoSection').style.display = 'none';
+            document.getElementById('cardNumber').textContent = '-';
+            document.getElementById('cardName').textContent = '-';
+            document.getElementById('expMonth').textContent = '-';
+            document.getElementById('expYear').textContent = '-';
         }
 
         window.addEventListener('load', function() {
