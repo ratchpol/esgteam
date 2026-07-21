@@ -574,7 +574,7 @@
             hexOutput.value = '';
 
             if (!base64Input) {
-                errorDiv.innerHTML = '<p class="error">&#9888; กรุณาใส่ข้อมูล Base64</p>';
+                errorDiv.innerHTML = '<p class="error">&#9888; Please enter the Base64 data!</p>';
                 return;
             }
 
@@ -585,7 +585,7 @@
                 var tlvData = parseTLV(hex);
 
                 if (tlvData.length === 0) {
-                    errorDiv.innerHTML = '<p class="error">&#9888; ไม่พบ TLV data ในข้อมูล Hex</p>';
+                    errorDiv.innerHTML = '<p class="error">&#9888; No TLV data was found in the Hex data.</p>';
                     return;
                 }
 
@@ -677,8 +677,8 @@
             if (hexOutput.value) {
                 navigator.clipboard.writeText(hexOutput.value).then(function() {
                     var btn = document.querySelector('.btn-copy');
-                    btn.textContent = '\u2705 คัดลอกแล้ว!';
-                    setTimeout(function() { btn.textContent = '\uD83D\uDCCB คัดลอก Hex'; }, 2000);
+                    btn.textContent = '\u2705 Copied!';
+                    setTimeout(function() { btn.textContent = '\uD83D\uDCCB Copy Hex'; }, 2000);
                 });
             }
         }
