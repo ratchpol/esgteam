@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document Links - Email Templates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .email-template {
+      display: none;
+    }
+    .copy-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      margin: 10px 0 20px 20px;
+      transition: background-color 0.3s;
+    }
+    .copy-btn:hover {
+      background-color: #218838;
+    }
+    .copy-btn:active {
+      background-color: #1e7e34;
+    }
+    .template-container {
+      margin-bottom: 30px;
+    }
+    a {
+      text-decoration: none !important;
+    }
+
+  </style>
+</head>
+<body style="margin: 0; padding: 40px; font-family: Arial, sans-serif; background-color: #f2f2f2;">
+
+  <div id="appContainer" style="
+    max-width: 520px;
+    margin: 0 auto;
+    background: transparent;
+  ">
+
+<!-- Header with Logo -->
+<div id="headerLogo" style=" ">
+  <img src="https://th.nttdatapay.com/public/files/66187fb0906573a9d8ee6e9542636e994e01a0a11258b1e45a2b44c101d34120.png" alt="Company Logo" style="max-width: 220px; height: auto;"/>
+</div>
+
+
+
+
+<div id="DD_CopyTemplate" style="margin: 0 0 12px 20px; max-width: 300px;">
+  <label style="display:block; margin-bottom:6px; font-size:13px;"> 📄 Select Template  </label>
+  <select id="templateSelect" onchange="showSelectedTemplate()" style=" width:100%; padding:8px 10px; font-size:13px; border:1px solid #ccc; border-radius:6px; ">
+    <option value="">-- Select Template --</option>
+    <option value="template_download">🗐 Download Template</option>
+    <option value="template_estimation">🗐 CRF Effort Estimation Template</option>
+    <option value="template_crf">🗐 CRF Approve Template</option>
+    <option value="template_uat">🗐 UAT Approve Template</option>
+    <option value="template_deployment">🗐 Deployment Approve Template</option>
+  </select>
+</div>
+
+
+
+<div id="TB_CopyTemplate" style="margin: 0 0 20px 20px; max-width: 450px;">
+  <label for="docUrl" style="display: block; margin-bottom: 6px; font-size: 13px; color: #333; font-family: Arial, sans-serif;">Document URL</label>
+  <input type="text" id="docUrl" placeholder="https://docs.google.com/document/..." style=" width: 100%; padding: 10px 12px; font-size: 13px; font-family: Arial, sans-serif; border: 1px solid #ccc; border-radius: 6px; outline: none; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s;" onfocus="this.style.borderColor='#007bff'; this.style.boxShadow='0 0 0 2px rgba(0,123,255,0.15)'" onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none'"/>
+  <div style="margin-top: 4px; font-size: 11px; color: #888; font-family: Arial, sans-serif;">Paste the document link to be used in the email template</div>
+</div>
+
+<button id="BT_CopyTemplate" class="copy-btn"  style="margin-left:20px;"  onclick="copySelectedTemplate(this)">📋 Copy Template</button>
+
+
+  <!-- ========== Template 1: Download File ========== -->   
+    <div id="template_download" class="email-template">
+      <table cellpadding="0" cellspacing="0" border="0" style="max-width: 450px; margin: 0 0 0 20px; border-collapse: collapse; font-family: Arial, sans-serif; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+        <tr>
+          <td style="padding: 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 1px solid #ddd; border-collapse: collapse; border-radius: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" bgcolor="#f9f9f9">
+              <tr>
+                <td style="padding: 14px; border-radius: 10px;">
+                  
+                  <!-- Header -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; color: #333; padding: 0 0 10px 0; mso-line-height-rule: exactly; line-height: 20px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 16px; color: #333;">📦 Download File</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Message -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 13px; color: #555; text-align: center; padding: 10px 0; mso-line-height-rule: exactly; line-height: 18px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 13px; color: #555;">Please download it within </span><strong style="font-family: Arial, sans-serif; font-size: 13px; color: #555;">7 days</strong><span style="font-family: Arial, sans-serif; font-size: 13px; color: #555;"> before the link expires.</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Button -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td align="center" style="padding-top: 13px;">
+                        
+                        <!--[if mso]>
+                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://docs.google.com/document/d/your-doc-id/view" style="height:40px;v-text-anchor:middle;width:180px;" arcsize="13%" strokecolor="#007bff" fillcolor="#007bff">
+                          <w:anchorlock/>
+                          <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:13px;font-weight:normal;text-decoration:none;">📥 Download Files</center>
+                        </v:roundrect>
+                        <![endif]-->
+                        
+                        <!--[if !mso]><!-->
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                          <tr>
+                            <td align="center" bgcolor="#007bff" style="padding: 10px 20px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 5px; mso-line-height-rule: exactly; line-height: 18px;">
+                              <a href="https://docs.google.com/document/d/your-doc-id/view" target="_blank" style="color: #ffffff; text-decoration: none !important; display: block; font-weight: normal; font-family: Arial, sans-serif; font-size: 13px; mso-line-height-rule: exactly;">
+                                <span style="text-decoration: none !important; color: #ffffff; font-family: Arial, sans-serif; font-size: 13px;">📥 Download Files</span>
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                        <!--<![endif]-->
+                        
+                      </td>
+                    </tr>
+                  </table>
+                  
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+
+  <!-- ========== Template 2: CRF Document ========== -->
+    <div id="template_estimation" class="email-template">
+      <table cellpadding="0" cellspacing="0" border="0" style="max-width: 450px; margin: 0 0 0 20px; border-collapse: collapse; font-family: Arial, sans-serif; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+        <tr>
+          <td style="padding: 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 1px solid #ddd; border-collapse: collapse; border-radius: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" bgcolor="#f9f9f9">
+              <tr>
+                <td style="padding: 14px; border-radius: 10px;">
+                  
+                  <!-- Header -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; color: #333; padding: 0 0 10px 0; mso-line-height-rule: exactly; line-height: 20px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 16px; color: #333;">📄 CRF Document : </span><span style="color: #007bff; font-family: Arial, sans-serif; font-size: 16px;">CRF_No</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Message -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 13px; color: #555; text-align: center; padding: 10px 0; mso-line-height-rule: exactly; line-height: 18px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 13px; color: #555;">Please click the link below to provide an effort estimate for CRF.</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Button -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td align="center" style="padding-top: 13px;">
+                                                
+                        <!--[if !mso]><!-->
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                          <tr>
+                            <td align="center" bgcolor="#007bff" style="padding: 10px 20px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 5px; mso-line-height-rule: exactly; line-height: 18px;">
+                              <a href="https://docs.google.com/document/d/your-doc-id/view" target="_blank" style="color: #ffffff; text-decoration: none !important; display: block; font-weight: normal; font-family: Arial, sans-serif; font-size: 13px; mso-line-height-rule: exactly;">
+                                <span style="text-decoration: none !important; color: #ffffff; font-family: Arial, sans-serif; font-size: 13px;">⏱️ Effort Estimation</span>
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                        <!--<![endif]-->
+                        
+                      </td>
+                    </tr>
+                  </table>
+                  
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+  
+  <!-- ========== Template 2: CRF Document ========== -->
+    <div id="template_crf" class="email-template">
+      <table cellpadding="0" cellspacing="0" border="0" style="max-width: 450px; margin: 0 0 0 20px; border-collapse: collapse; font-family: Arial, sans-serif; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+        <tr>
+          <td style="padding: 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 1px solid #ddd; border-collapse: collapse; border-radius: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" bgcolor="#f9f9f9">
+              <tr>
+                <td style="padding: 14px; border-radius: 10px;">
+                  
+                  <!-- Header -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; color: #333; padding: 0 0 10px 0; mso-line-height-rule: exactly; line-height: 20px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 16px; color: #333;">📄 CRF Document : </span><span style="color: #007bff; font-family: Arial, sans-serif; font-size: 16px;">CRF_No</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Message -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 13px; color: #555; text-align: center; padding: 10px 0; mso-line-height-rule: exactly; line-height: 18px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 13px; color: #555;">Please click the link below to review and approve the document.</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Button -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td align="center" style="padding-top: 13px;">
+                        
+                        <!--[if mso]>
+                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://docs.google.com/document/d/your-doc-id/view" style="height:40px;v-text-anchor:middle;width:220px;" arcsize="13%" strokecolor="#007bff" fillcolor="#007bff">
+                          <w:anchorlock/>
+                          <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:13px;font-weight:normal;text-decoration:none;">✍️ Sign or Approve Document</center>
+                        </v:roundrect>
+                        <![endif]-->
+                        
+                        <!--[if !mso]><!-->
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                          <tr>
+                            <td align="center" bgcolor="#007bff" style="padding: 10px 20px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 5px; mso-line-height-rule: exactly; line-height: 18px;">
+                              <a href="https://docs.google.com/document/d/your-doc-id/view" target="_blank" style="color: #ffffff; text-decoration: none !important; display: block; font-weight: normal; font-family: Arial, sans-serif; font-size: 13px; mso-line-height-rule: exactly;">
+                                <span style="text-decoration: none !important; color: #ffffff; font-family: Arial, sans-serif; font-size: 13px;">✍️ Sign or Approve Document</span>
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                        <!--<![endif]-->
+                        
+                      </td>
+                    </tr>
+                  </table>
+                  
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+
+  <!-- ========== Template 3: UAT Document ========== -->
+    <div id="template_uat" class="email-template">
+      <table cellpadding="0" cellspacing="0" border="0" style="max-width: 450px; margin: 0 0 0 20px; border-collapse: collapse; font-family: Arial, sans-serif; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+        <tr>
+          <td style="padding: 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 1px solid #ddd; border-collapse: collapse; border-radius: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" bgcolor="#f9f9f9">
+              <tr>
+                <td style="padding: 14px; border-radius: 10px;">
+                  
+                  <!-- Header -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; color: #333; padding: 0 0 10px 0; mso-line-height-rule: exactly; line-height: 20px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 16px; color: #333;">📄 UAT Document : </span><span style="color: #007bff; font-family: Arial, sans-serif; font-size: 16px;">UAT_No</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Message -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 13px; color: #555; text-align: center; padding: 10px 0; mso-line-height-rule: exactly; line-height: 18px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 13px; color: #555;">Please click the link below to review and approve the document.</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Button -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td align="center" style="padding-top: 13px;">
+                        
+                        <!--[if mso]>
+                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://docs.google.com/document/d/your-doc-id/view" style="height:40px;v-text-anchor:middle;width:220px;" arcsize="13%" strokecolor="#007bff" fillcolor="#007bff">
+                          <w:anchorlock/>
+                          <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:13px;font-weight:normal;text-decoration:none;">✍️ Sign or Approve Document</center>
+                        </v:roundrect>
+                        <![endif]-->
+                        
+                        <!--[if !mso]><!-->
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                          <tr>
+                            <td align="center" bgcolor="#007bff" style="padding: 10px 20px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 5px; mso-line-height-rule: exactly; line-height: 18px;">
+                              <a href="https://docs.google.com/document/d/your-doc-id/view" target="_blank" style="color: #ffffff; text-decoration: none !important; display: block; font-weight: normal; font-family: Arial, sans-serif; font-size: 13px; mso-line-height-rule: exactly;">
+                                <span style="text-decoration: none !important; color: #ffffff; font-family: Arial, sans-serif; font-size: 13px;">✍️ Sign or Approve Document</span>
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                        <!--<![endif]-->
+                        
+                      </td>
+                    </tr>
+                  </table>
+                  
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+
+  <!-- ========== Template 4: Deployment Plan ========== -->    
+    <div id="template_deployment" class="email-template">
+      <table cellpadding="0" cellspacing="0" border="0" style="max-width: 450px; margin: 0 0 0 20px; border-collapse: collapse; font-family: Arial, sans-serif; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+        <tr>
+          <td style="padding: 0;">
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 1px solid #ddd; border-collapse: collapse; border-radius: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" bgcolor="#f9f9f9">
+              <tr>
+                <td style="padding: 14px; border-radius: 10px;">
+                  
+                  <!-- Header -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; color: #333; padding: 0 0 10px 0; mso-line-height-rule: exactly; line-height: 20px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 16px; color: #333;">📄 Deployment Plan : </span><span style="color: #007bff; font-family: Arial, sans-serif; font-size: 16px;">CRF_No</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Message -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td style="font-family: Arial, sans-serif; font-size: 13px; color: #555; text-align: center; padding: 10px 0; mso-line-height-rule: exactly; line-height: 18px;">
+                        <span style="font-family: Arial, sans-serif; font-size: 13px; color: #555;">Please click the link below to review and approve the document.</span>
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Button -->
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                    <tr>
+                      <td align="center" style="padding-top: 13px;">
+                        
+                        <!--[if mso]>
+                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://docs.google.com/document/d/your-doc-id/view" style="height:40px;v-text-anchor:middle;width:220px;" arcsize="13%" strokecolor="#007bff" fillcolor="#007bff">
+                          <w:anchorlock/>
+                          <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:13px;font-weight:normal;text-decoration:none;">✍️ Approve Deployment Plan</center>
+                        </v:roundrect>
+                        <![endif]-->
+                        
+                        <!--[if !mso]><!-->
+                        <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                          <tr>
+                            <td align="center" bgcolor="#007bff" style="padding: 10px 20px; font-family: Arial, sans-serif; font-size: 13px; border-radius: 5px; mso-line-height-rule: exactly; line-height: 18px;">
+                              <a href="https://docs.google.com/document/d/your-doc-id/view" target="_blank" style="color: #ffffff; text-decoration: none !important; display: block; font-weight: normal; font-family: Arial, sans-serif; font-size: 13px; mso-line-height-rule: exactly;">
+                                <span style="text-decoration: none !important; color: #ffffff; font-family: Arial, sans-serif; font-size: 13px;">✍️ Approve Deployment Plan</span>
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                        <!--<![endif]-->
+                        
+                      </td>
+                    </tr>
+                  </table>
+                  
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+
+  
+  
+  
+
+  
+  
+<script>
+  function showSelectedTemplate() {
+    const selectedId = document.getElementById('templateSelect').value;
+
+    // ซ่อนทั้งหมดก่อน
+    document.querySelectorAll('.email-template').forEach(t => {
+      t.style.display = 'none';
+    });
+
+    // ถ้าเลือก template ให้แสดง
+    if (selectedId) {
+      const el = document.getElementById(selectedId);
+      if (el) {
+        el.style.display = 'block';
+      }
+    }
+  }
+  
+  function copySelectedTemplate(btn) {
+    const templateId = document.getElementById('templateSelect').value;
+    const inputUrl = document.getElementById('docUrl').value.trim();
+
+    if (!templateId) {
+      alert('Please select a template.');
+      return;
+    }
+
+    if (!inputUrl) {
+      alert('Please enter document URL.');
+      return;
+    }
+
+    const original = document.getElementById(templateId);
+    const clone = original.cloneNode(true);
+
+    // replace href ทุก <a>
+    clone.querySelectorAll('a').forEach(a => {
+      a.href = inputUrl;
+    });
+
+    // append แบบซ่อน
+    clone.style.position = 'fixed';
+    clone.style.left = '-9999px';
+    document.body.appendChild(clone);
+
+    // copy
+    const range = document.createRange();
+    range.selectNode(clone);
+
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    try {
+      document.execCommand('copy');
+
+      const originalText = btn.textContent;
+      btn.textContent = '✅ Copied!';
+      btn.style.backgroundColor = '#28a745';
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+      }, 2000);
+
+    } catch (err) {
+      alert('Copy failed.');
+    }
+
+    selection.removeAllRanges();
+    document.body.removeChild(clone);
+  }
+</script>
+
+
+</div>
+</body>
+</html>
