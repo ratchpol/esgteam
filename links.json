@@ -13,14 +13,14 @@
           "title": "ESG Leave",
           "description": "AI assistant by OpenAI",
           "url": "https://nttdataapac-my.sharepoint.com/:x:/g/personal/062488_apac_nttdata_com/IQAmUeJ9G1aER74CCq4X1xTJAR1W1oMLlhH2dE22W7CBeOk",
-          "icon": "✨",
+          "icon": "🏞️",
           "color": "rgba(99, 102, 241, 0.25)"
         },
         {
           "title": "CRF",
           "description": "Change Request Form",
           "url": "https://nttdataapac.sharepoint.com/:x:/t/NDPS-TH/IQCLBhOZ8teMR5i49Z0BEmNYATNxz9OXvkKFXaXuB7ZcDJA",
-          "icon": "✨",
+          "icon": "📑",
           "color": "rgba(99, 102, 241, 0.25)"
         },
       ]
@@ -85,13 +85,27 @@
       ]
     },
     {
-      "label": "🌐 เว็บอื่นๆ",
+      "label": "🌐 Web Other!",
       "links": [
         {
           "title": "GitHub",
           "description": "โค้ดและ repository",
           "url": "https://github.com/",
           "icon": "🐙",
+          "color": "rgba(255, 255, 255, 0.15)"
+        },        
+        {
+          "title": "Emoji Pedia",
+          "description": "Resource For Emoji Meanings, Emoji",
+          "url": "https://emojipedia.org",
+          "icon": "🫆",
+          "color": "rgba(255, 255, 255, 0.15)"
+        },        
+        {
+          "title": "Draw IO",
+          "description": "Diagrams Work Flow",
+          "url": "https://app.diagrams.net",
+          "icon": "📐",
           "color": "rgba(255, 255, 255, 0.15)"
         }
       ]
