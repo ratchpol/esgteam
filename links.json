@@ -7,6 +7,18 @@
   "footer": "© 2026 · Enterprise Solution Team",
   "sections": [
     {
+      "label": "ESG Sheets",
+      "links": [
+        {
+          "title": "ESG Leave",
+          "description": "AI assistant by OpenAI",
+          "url": "https://nttdataapac-my.sharepoint.com/:x:/g/personal/062488_apac_nttdata_com/IQAmUeJ9G1aER74CCq4X1xTJAR1W1oMLlhH2dE22W7CBeOk",
+          "icon": "✨",
+          "color": "rgba(99, 102, 241, 0.25)"
+        }
+      ]
+    },
+    {
       "label": "🤖 AI Tools",
       "links": [
         {
@@ -42,6 +54,13 @@
     {
       "label": "🧩 WEB TOOLS",
       "links": [
+        {
+          "title": "GITHUB",
+          "description": "A cloud platform for software developers that serves as a source code repository",
+          "url": "https://github.com",
+          "icon": "🔐",
+          "color": "rgba(52, 168, 83, 0.25)"
+        },
         {
           "title": "Base64 → EMV TLV Parser",
           "description": "Base64 convert to EMV TLV",
