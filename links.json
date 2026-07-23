@@ -55,13 +55,6 @@
       "label": "🧩 WEB TOOLS",
       "links": [
         {
-          "title": "GITHUB",
-          "description": "A cloud platform for software developers that serves as a source code repository",
-          "url": "https://github.com",
-          "icon": "🔐",
-          "color": "rgba(52, 168, 83, 0.25)"
-        },
-        {
           "title": "Base64 → EMV TLV Parser",
           "description": "Base64 convert to EMV TLV",
           "url": "https://ratchpol.github.io/esgteam/ReaderChipData/",
@@ -93,27 +86,6 @@
           "url": "https://github.com/",
           "icon": "🐙",
           "color": "rgba(255, 255, 255, 0.15)"
-        },
-        {
-          "title": "YouTube",
-          "description": "วิดีโอและบทเรียน",
-          "url": "https://www.youtube.com/",
-          "icon": "▶️",
-          "color": "rgba(255, 0, 0, 0.25)"
-        },
-        {
-          "title": "Notion",
-          "description": "โน้ตและ workspace",
-          "url": "https://www.notion.so/",
-          "icon": "📝",
-          "color": "rgba(255, 255, 255, 0.1)"
-        },
-        {
-          "title": "เว็บของฉัน",
-          "description": "ใส่ URL ของคุณที่นี่",
-          "url": "#",
-          "icon": "⭐",
-          "color": "rgba(233, 69, 96, 0.25)"
         }
       ]
     }
