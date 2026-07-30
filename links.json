@@ -81,31 +81,33 @@
           "url": "https://ratchpol.github.io/esgteam/PassEncryption/",
           "icon": "🔐",
           "color": "rgba(52, 168, 83, 0.25)"
-        }
-      ]
-    },
-    {
-      "label": "🌐 Web Other!",
-      "links": [
+        },
         {
           "title": "GitHub",
           "description": "โค้ดและ repository",
           "url": "https://github.com/",
           "icon": "🐙",
           "color": "rgba(255, 255, 255, 0.15)"
-        },        
+        },
         {
           "title": "Emoji Pedia",
           "description": "Resource For Emoji Meanings, Emoji",
           "url": "https://emojipedia.org",
           "icon": "🫆",
           "color": "rgba(255, 255, 255, 0.15)"
-        },        
+        },
         {
           "title": "Draw IO",
           "description": "Diagrams Work Flow",
           "url": "https://app.diagrams.net",
           "icon": "📐",
+          "color": "rgba(255, 255, 255, 0.15)"
+        },
+        {
+          "title": "json Editor",
+          "description": "json Editor Online",
+          "url": "https://jsoneditoronline.org/",
+          "icon": "🗒️",
           "color": "rgba(255, 255, 255, 0.15)"
         }
       ]
