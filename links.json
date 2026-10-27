@@ -109,6 +109,13 @@
           "url": "https://jsoneditoronline.org/",
           "icon": "🗒️",
           "color": "rgba(255, 255, 255, 0.15)"
+        },
+        {
+          "title": "ReplaceConfig",
+          "description": "PowerShell Script for replace config",
+          "url": "https://ratchpol.github.io/esgteam/download/ReplaceConfig.ps1",
+          "icon": "🗒️",
+          "color": "rgba(255, 255, 255, 0.15)"
         }
       ]
     }
